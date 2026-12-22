@@ -355,4 +355,17 @@ var T=document.createElement('div');T.className='toast';T.setAttribute('aria-hid
 if(!calm){T.animate([{scale:0,rotate:'-12deg'},{scale:1.15,rotate:'4deg'},{scale:1,rotate:'0deg'}],500);document.getElementById('pzpapan').animate([{scale:1},{scale:1.06,rotate:'-2deg'},{scale:1.04,rotate:'2deg'},{scale:1}],{duration:800,iterations:2})}
 setTimeout(()=>T.remove(),3000)}
 addEventListener('click',e=>{var b=e.target.closest('#puzzle .pzbar button');if(b)burst(b,8,e.clientX,e.clientY)},true);
-</script></body></html>
+</script><style>
+.song>div:last-child{flex:1}
+.mp{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:6px 12px 6px 6px;background:#fff0f5;border-radius:999px}
+.mp button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:#c93d72;color:#fff;font-size:14px;cursor:pointer}
+.mp input{flex:1;min-width:0;accent-color:#c93d72}.mp span{font-size:12px;white-space:nowrap}
+@media(max-width:760px){.song{flex-direction:column;text-align:center}.song>div:last-child{width:100%}}
+</style><script>document.querySelectorAll('audio').forEach(a=>{
+var el=t=>document.createElement(t),m=el('div'),b=el('button'),r=el('input'),t=el('span'),judul=a.getAttribute('aria-label')||'lagu';
+m.className='mp';b.type='button';r.type='range';r.min=0;r.max=1000;r.value=0;r.setAttribute('aria-label','Posisi '+judul);
+var f=x=>isFinite(x)?Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'):'-:--';
+function u(){b.textContent=a.paused?'▶':'❚❚';b.setAttribute('aria-label',(a.paused?'Putar ':'Jeda ')+judul);t.textContent=f(a.currentTime)+' / '+f(a.duration);r.value=a.duration?a.currentTime/a.duration*1000:0}
+b.onclick=()=>a.paused?a.play():a.pause();r.oninput=()=>{if(isFinite(a.duration))a.currentTime=r.value/1000*a.duration};
+['play','pause','timeupdate','loadedmetadata','durationchange','ended'].forEach(n=>a.addEventListener(n,u));
+a.controls=false;a.style.display='none';m.append(b,r,t);a.after(m);u()})</script></body></html>
