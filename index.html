@@ -262,6 +262,7 @@ var BIO={
 var L=[['♡','Nickname'],['🎂','Ulang Tahun'],['☆','MBTI'],['📏','Tinggi Badan'],['💧','Member Color'],['🎮','Hobi'],['🍜','Makanan Favorit']];
 var FOTO={"Kira": "img/2d0ac9b730.webp", "Cia": "img/856820cede.webp", "Alda": "img/891f5a0a53.webp", "Yora": "img/2438add455.webp", "Fuii": "img/f7fad9da31.webp", "Void": "img/e3c2af27fc.webp", "Asaa": "img/02c7978db1.webp"};
 var WARNA={"Kira": ["#ffeaf2", "#ffd6e6", "#f7a8c4", "#b83266"], "Alda": ["#fff8d6", "#ffefa8", "#ecd36a", "#7a5c00"], "Yora": ["#ffeaf2", "#ffd6e6", "#f7a8c4", "#b83266"], "Cia": ["#e8f4ff", "#cde6ff", "#93c4f0", "#245f96"], "Void": ["#e8f7e9", "#ccedd0", "#93cf9c", "#2a6e3a"], "Asaa": ["#efeef1", "#dddbe1", "#aeaab6", "#3f3b47"], "Fuii": ["#ffeaf2", "#ffd6e6", "#f7a8c4", "#b83266"]};
+var SIMPAN=[];function siapkan(){if(SIMPAN.length||location.hash!='#member')return;Object.values(FOTO).forEach(u=>{var m=new Image();m.src=u;m.decode().catch(()=>{});SIMPAN.push(m)})}addEventListener('hashchange',siapkan);siapkan();
 var D=document.createElement('dialog');D.id='bio';document.body.append(D);
 var el=(t,c,x)=>{var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 function open_(card){var n=card.querySelector('b').textContent.trim(),v=BIO[n]||[],ig=card.dataset.ig;D.replaceChildren();(WARNA[n]||WARNA.Kira).forEach((c,i)=>D.style.setProperty('--w'+i,c));
